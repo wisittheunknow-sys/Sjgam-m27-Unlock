@@ -1,6 +1,6 @@
 # History of the SJgam M27 console / Sjgam-m27-Unclock
 
-This document recounts the work carried out on the SJgam M27 console (Android 4.4.2 / API 19, RK3188, 1024×600 screen): ADB/root unlocking, kernel and drivers, firmware mouse, restoration of `Settings.apk` and the virtual keyboard, frontend, emulation, then packaging of a reproducible firmware archive. The M.A.X. port is a side project to the console: it is reported in Appendix A, and its 25/11 diagnosis in Appendix B.
+This document recounts the work carried out on the SJgam M27 console (Android 4.4.2 / API 19, RK3188, 1024×600 screen): ADB/root unlocking, kernel and drivers, firmware mouse, restoration of `Settings.apk` and the virtual keyboard, frontend, emulation, then packaging of a reproducible firmware archive. The console is the main subject. The M.A.X. port is a side project run on the same console: it is reported separately in Appendix A (and its 25/11 diagnosis in Appendix B), and is not part of the console work.
 
 It is deliberately **stripped down**: no original game data, no binaries, no dumps, no ROM images and no secrets are copied into it. Only the paths, dates, decisions, key codes and checksums needed for understanding are kept.
 
@@ -8,8 +8,8 @@ Sources: the work logs `STATE.md` / `STATE.MD` kept on the development machine. 
 
 ## Preservation rules
 
-- No original M.A.X. data may be embedded in the APK or in the pack; the player provides their own copy on SD card (`/mnt/external_sd/MAX`).
-- The four `ai*.cpp` sources of the M.A.X. port are not modified: the original enemy AI is preserved.
+- (M.A.X. annex) No original M.A.X. data may be embedded in the APK or in the pack; the player provides their own copy on SD card (`/mnt/external_sd/MAX`).
+- (M.A.X. annex) The four `ai*.cpp` sources of the M.A.X. port are not modified: the original enemy AI is preserved.
 - Fixed target: Android 4.4 / API 19 + NDK r25c + SDL2 (`v0.7.2`); no ROM ≥ 5.0 for this console.
 - Firmware mouse preserved: `rk29-mouse`, `mouse_daemon`, `com.sjgam.mouseosd`. No virtual mouse in the port, no R1+R2 chord added, no touch→mouse bridge, right stick left free.
 - `/system/usr/keylayout/rk29-keypad.kl` is touched only as a last resort; reference md5 `29fb5f55eba641d01de7a11fd6120396`.
@@ -37,10 +37,12 @@ Sources: the work logs `STATE.md` / `STATE.MD` kept on the development machine. 
 | 06/11 | `sjgam_touchd`, then final disabling of the click→touch bridge. |
 | 09–24/11 | SJGAM frontend iterated up to the selected 7-column APKS menu. |
 | 20–24/11 | Google/Vending stubs; billing kept for Riptide GP2; 5 stubs disabled. |
-| 23/11 | `search` service restored in `services.jar` (MX Player); M.A.X. port in progress (appendix). |
-| 22–24/11 | M.A.X. port: JNI/SD paths, stretched 640×480 rendering, mapping, original AI, audio watchdog, French language. |
+| 23/11 | `search` service restored in `services.jar` (MX Player). |
+| 22–25/11 | Side project: M.A.X. port on the console (Appendix A, diagnosis in Appendix B). |
 | 24/11 | Firmware archive `sjgam-m27-custom-20261124.zip`, console cleanup, DraStic mappings, GitHub repository created. |
-| 25/11 | Diagnosis, fix and validation of the connector/anti-air overlap in the M.A.X. autosave (details in Appendix B). |
+| 22/12 | Reference boot built from the factory v2.3 dump, tested on the console. |
+| 24/12 | Firmware v1 flashed and tested: frontend 1.51 with power panel, emulators in `/data/app`, one game launched per platform. App data UID problem found and fixed (Part IV). |
+| 24/12 | GitHub release `v1.0.0` published (firmware, tools, SD card content). |
 
 ## Part I — Kernel, drivers and mouse (07/10 → 24/11)
 
@@ -345,6 +347,17 @@ These two workstreams are at the heart of the console: they make the system genu
 - 2026-11-24: new writable GitHub repository `git@github.com:wisittheunknow-sys/Sjgam-m27-Unclock.git`, local clone `/var/mnt/stockage/sjgamM27/Sjgam-m27-Unclock`, key `~/.ssh/id_ed25519_m27`, commit `ab370a6` (README + .gitignore, no game data or binaries).
 - 2026-11-24: HISTORY.md task requested but postponed to the next day; three extraction agents produced `/tmp/opencode/history-{kernel,max,global}.md` (perishable outputs, to be regenerated if missing); do not copy the raw logs into the repository (local keystore password).
 - Scope: the M.A.X. port is detailed in Appendix A and the kernel/drivers in Part I; this part is limited to the frontend, emulation, stubs and packaging. The two system workstreams are covered in Part II.
+
+## Part IV — Firmware v1 (22/12 → 24/12/2026)
+
+- **Base**: reference boot built from the factory v2.3 dump (PCB R10 rev 2.3), kernel M38 with USB gadget and ADB. The stock kernel has no `android_usb` gadget strings; M38 does.
+- **Frontend 1.51**: installed as a system app, signed with a release key. Power panel (Shut down / Restart) through a root service started by `install-recovery.sh`; screen timeout disabled at boot.
+- **Emulators** in `/data/app`: DraStic, Flycast, Mupen64Plus AE, PPSSPP, RetroArch (with cores and themes), Kodi. Riptide GP2, AetherSX2 (PS2), RCT2/OpenRCT2 and Saturn removed.
+- **Packaging**: RKFW container, flashed with RKDevTool on Windows. RKDevTool refuses a bare RKAF (error 5). First boot checked.
+- **Problem found**: removing `packages.xml` so that Android rebuilds it changed the UIDs of the apps, and their private data was wiped at first boot (RetroArch cores and themes, emulator configs). Fix: ship the console's `packages.xml` and `packages.list`, and set the owner of each app data tree to the UID listed in them (`tools/fix-app-uids.py`). The RetroArch file count matches the 22/12 backup again.
+- **Tests**: one game launched per platform (25 platforms), one emulator at a time, force-stop between tests. Shut down / Restart and in-game controls are not covered yet.
+- **Open points**: licence status of DraStic, the BIOS files and the GTA2 data is not settled. Power hold line shared with L1 (GPIO 160). No battery management, clock resets to 1970 after power loss, no Wi-Fi.
+- Details: `docs/v1-journal.md`. Scripts: `tools/`.
 
 ## Appendix A — M.A.X. port on SJgam M27 (22/11 → 24/11)
 
