@@ -1,0 +1,2 @@
+adb712fdade61c576029b30a08dcaa4d  DriverAssitant_v5.14.zip
+676f4d8a6f38ab7a071b5bb3a83877f4  RKDevTool_Release_v2.86.zip

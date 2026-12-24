@@ -1,0 +1,14 @@
+apply plugin: 'com.android.application'
+android {
+    namespace "com.sjgam.frontend"
+    compileSdkVersion 19
+    buildToolsVersion "30.0.3"
+    defaultConfig {
+        applicationId "com.sjgam.frontend"
+        minSdkVersion 19
+        targetSdkVersion 19
+        versionCode 151
+        versionName "1.51"
+    }
+    buildTypes { release { minifyEnabled false } }
+}
