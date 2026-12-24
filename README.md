@@ -45,9 +45,18 @@ Unlock and make the SJGAM M27 more usable.
 - `max/`: sources of the M.A.X. port (without game data).
 - `packaging/`: manifests and procedures (no images or ZIPs).
 
-Currently tracked in the repository: `.gitignore`, `HISTORY.md` and `README.md`.
+Currently tracked in the repository: `.gitignore`, `HISTORY.md`, `README.md`, `docs/`, `frontend/`, `max/`, `packaging/` (README, flash guide, SD card notice, limitations, checksums) and `tools/` (build, flash and test scripts).
 
 ## Status
+
+### Firmware v1 (24/12/2026)
+
+- Firmware built on the R10 rev 2.3 base, with frontend 1.51 signed with a release key and a power panel (Shut down / Restart).
+- Emulators preinstalled in `/data/app`: DraStic, Flycast, Mupen64Plus AE, PPSSPP, RetroArch (cores and themes), Kodi.
+- Virtual mouse (R1+R2) and touch translator, IME Leanback, Total Commander.
+- One game launched per platform (25 platforms), one emulator at a time. Controls and power actions still to be checked on the final image.
+- Known limits: the power hold line is shared with L1 (GPIO 160), no battery management, clock resets to 1970 after power loss, no Wi-Fi.
+- Details and fixes: `docs/v1-journal.md`. Build and test scripts: `tools/`.
 
 - Kernel M38 (build #38) rebuilt and configured from <https://github.com/bbelos/rk3188-kernel/tree/master>: USB gadget added, ADB enabled, right joy-con separated from ABXY, and the reboot-on-first-suspend crash fixed.
 - Android 4.4 system preserved (the best compromise for this SoC: fast and efficient).
