@@ -32,9 +32,7 @@ Unlock and make the SJGAM M27 more usable.
 
 ## Repository rules
 
-- **No original game data may be versioned.** The player supplies their own copies on the SD card.
-- Do not include a Rockchip loader (unauthorised distribution).
-- No binaries, dumps, APKs or secrets (in particular the keystore password) are versioned: only sources, scripts, notes and checksums are tracked.
+- **No ROMs included.** The player supplies their own on the SD card.
 
 ## Planned layout
 
@@ -70,7 +68,7 @@ Currently tracked in the repository: `.gitignore`, `HISTORY.md`, `README.md`, `d
 - RGB joy-con GPIOs and backlight control integrated into the frontend.
 - DraStic installed for NDS and its key mappings configured.
 - PPSSPP installed, as it was in the original frontend.
-- MX Player added for video and MP3 playback (VLC had problems).
+- Kodi Player added for video and MP3 playback (VLC had problems).
 
 ### Annex — M.A.X. port
 
