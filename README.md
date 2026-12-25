@@ -33,6 +33,7 @@ Unlock and make the SJGAM M27 more usable.
 ## Repository rules
 
 - **No ROMs included.** The player supplies their own on the SD card.
+- **Game data** (M.A.X., Undertale, GTA2 data) is not committed to the tree. Distributable binaries go in GitHub Releases.
 
 ## Planned layout
 
@@ -41,7 +42,7 @@ Unlock and make the SJGAM M27 more usable.
 - `kernel/`: configuration and patches for the M38 kernel.
 - `frontend/`: frontend sources.
 - `max/`: sources of the M.A.X. port (without game data).
-- `packaging/`: manifests and procedures (no images or ZIPs).
+- `packaging/`: manifests, procedures and checksums. Large binaries (firmware, dumps, APKs) are published as GitHub Releases, not committed to the tree.
 
 Currently tracked in the repository: `.gitignore`, `HISTORY.md`, `README.md`, `docs/`, `frontend/`, `max/`, `packaging/` (README, flash guide, SD card notice, limitations, checksums) and `tools/` (build, flash and test scripts).
 

@@ -1,4 +1,4 @@
-# Donnees de jeu (ne jamais versionner)
+# Donnees de jeu et ROMs (ne jamais versionner)
 MAX/
 *.rom
 *.ROM
@@ -10,35 +10,23 @@ MAX/
 *.STATE
 *.iso
 *.ISO
-*.bin
-*.BIN
-*.img
-*.IMG
-*.zip
-*.ZIP
-*.7z
-*.tar
-*.tar.gz
-*.tgz
 
-# Binaires / artefacts de build
-*.apk
-*.dex
+# Artefacts de build (sources seulement)
 *.o
 *.so
 *.a
 *.pyc
 *.class
-*.jar
+*.dex
 *.elf
-*.lha
-*.lz4
-*.lzma
 
-# Dumps, backups, captures console
-DUMPS*/
-*backup*/
-*BACKUP*/
+# Dossiers de build et configuration locale
+.gradle/
+build/
+out/
+local.properties
+
+# Journaux et captures console locaux
 tombstone_*
 *.log
 
@@ -47,7 +35,3 @@ tombstone_*
 Thumbs.db
 *.swp
 *~
-.gradle/
-build/
-out/
-local.properties
