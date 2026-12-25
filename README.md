@@ -4,6 +4,8 @@
 
 Unlock and make the SJGAM M27 more usable.
 
+> **Firmware v1 is available:** [Release v1.0.0](https://github.com/wisittheunknow-sys/Sjgam-m27-Unlock/releases/tag/v1.0.0). Read the warning in the release before flashing: R10 rev 2.3 board only, and back up your partitions first.
+
 ## Findings
 
 - Remarketing fraud: the chip is marked `RK3568B2`, but it is actually an `RK3188`.
