@@ -4,7 +4,7 @@
 
 Unlock and make the SJGAM M27 more usable.
 
-> **Firmware v1 is available:** [Release v1.0.0](https://github.com/wisittheunknow-sys/Sjgam-m27-Unlock/releases/tag/v1.0.0). Read the warning in the release before flashing: R10 rev 2.3 board only, and back up your partitions first.
+> **Firmware v1.1 is available:** [Release v1.1.0](https://github.com/wisittheunknow-sys/Sjgam-m27-Unlock/releases/tag/v1.1.0) (previous version: [v1.0.0](https://github.com/wisittheunknow-sys/Sjgam-m27-Unlock/releases/tag/v1.0.0)). Read the warning in the release before flashing: R10 rev 2.3 board only, and back up your partitions first.
 >
 > **Do not flash this firmware on a console whose boot and kernel are placed on the SD card.** Check this first: switch the console off, remove the SD card and switch it on. If it does not start, do not flash.
 
